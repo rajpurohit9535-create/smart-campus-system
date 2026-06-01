@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Analytics — Smart Campus{% endblock %}
+{% block content %}
+<h1>Performance analytics</h1>
+
+<div class="panel">
+  <pre class="analytics-summary">{{ summary }}</pre>
+</div>
+
+<h2>Charts</h2>
+<div class="chart-grid">
+  {% for chart in charts %}
+  <figure class="chart-card">
+    <img src="{{ url_for('data_files', filename=chart) }}" alt="{{ chart }}">
+    <figcaption>{{ chart }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+
+<p class="muted">Charts are saved under the <code>data/</code> folder. Refresh this page to regenerate.</p>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Fees — {{ student.name }}{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('student_detail', student_id=student.student_id) }}">{{ student.name }}</a> / Fees</p>
+<h1>Fee statement</h1>
+<p class="lead">GPA {{ "%.2f"|format(student.gpa) }} · {{ credits }} enrolled credits · rate Rs.{{ rate }}/credit</p>
+
+<div class="panel panel-narrow">
+  <table class="fee-table">
+    <tbody>
+      <tr><td>Tuition</td><td>Rs.{{ "{:,.2f}".format(breakdown.tuition) }}</td></tr>
+      <tr><td>Hostel ({{ student.room_type }})</td><td>Rs.{{ "{:,.2f}".format(breakdown.hostel) }}</td></tr>
+      <tr><td>Library</td><td>Rs.{{ "{:,.2f}".format(breakdown.library) }}</td></tr>
+      <tr><td>Lab</td><td>Rs.{{ "{:,.2f}".format(breakdown.lab) }}</td></tr>
+      <tr><td>Sports</td><td>Rs.{{ "{:,.2f}".format(breakdown.sports) }}</td></tr>
+      <tr class="subtotal"><td>Subtotal</td><td>Rs.{{ "{:,.2f}".format(breakdown.subtotal) }}</td></tr>
+      <tr><td>Scholarship discount</td><td>− Rs.{{ "{:,.2f}".format(breakdown.scholarship_discount) }}</td></tr>
+      <tr class="total"><td><strong>Total due</strong></td><td><strong>Rs.{{ "{:,.2f}".format(breakdown.total) }}</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+<a class="btn btn-secondary" href="{{ url_for('student_detail', student_id=student.student_id) }}">Back to profile</a>
+{% endblock %}

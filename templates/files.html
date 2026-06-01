@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Files — Smart Campus{% endblock %}
+{% block content %}
+<h1>File management</h1>
+<p class="lead">{{ scan_msg }} · {{ student_count }} student(s) in memory</p>
+
+<div class="actions-row">
+  <form method="post" style="display:inline">
+    <input type="hidden" name="action" value="save">
+    <button type="submit" class="btn btn-primary">Save to CSV</button>
+  </form>
+  <form method="post" style="display:inline">
+    <input type="hidden" name="action" value="load">
+    <input type="hidden" name="merge" value="yes">
+    <button type="submit" class="btn btn-secondary">Load from CSV</button>
+  </form>
+</div>
+
+<div class="detail-grid">
+  <div class="panel">
+    <h2>CSV files</h2>
+    <ul class="file-list">
+      {% for f in csv_files %}
+        <li><a href="{{ url_for('data_files', filename=f) }}">{{ f }}</a></li>
+      {% else %}
+        <li class="muted">No CSV files in data/</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>Transcript files (.txt)</h2>
+    <ul class="file-list">
+      {% for f in txt_files %}
+        <li><a href="{{ url_for('data_files', filename=f) }}">{{ f }}</a></li>
+      {% else %}
+        <li class="muted">No transcript files yet</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

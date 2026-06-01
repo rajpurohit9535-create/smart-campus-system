@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Enrollment — Smart Campus{% endblock %}
+{% block content %}
+<h1>Course enrollment</h1>
+
+<div class="panel">
+  <h2>Course catalog</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Code</th><th>Name</th><th>Credits</th><th>Seats</th><th>Prerequisites</th></tr>
+      </thead>
+      <tbody>
+        {% for c in courses %}
+        <tr>
+          <td><code>{{ c.code }}</code></td>
+          <td>{{ c.name }}</td>
+          <td>{{ c.credits }}</td>
+          <td>{{ c.enrolled_student_ids|length }} / {{ c.max_capacity }}</td>
+          <td>{{ c.prerequisites | join(', ') if c.prerequisites else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel panel-narrow">
+  <h2>Enroll or drop</h2>
+  <form method="post" class="form-stack">
+    <label>Student
+      <select name="student_id" required>
+        <option value="">— Select —</option>
+        {% for s in students %}
+        <option value="{{ s.student_id }}" {% if s.student_id == selected_student %}selected{% endif %}>
+          {{ s.student_id }} — {{ s.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Course code
+      <input type="text" name="course_code" required placeholder="e.g. CS101">
+    </label>
+    <label>Action
+      <select name="action">
+        <option value="enroll">Enroll</option>
+        <option value="drop">Drop</option>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+{% endblock %}

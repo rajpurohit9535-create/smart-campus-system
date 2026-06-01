@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Smart Campus{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">SC</span>
+      <div>
+        <strong>Smart Campus</strong>
+        <small>Information System</small>
+      </div>
+    </div>
+    <nav>
+      <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Dashboard</a>
+      <a href="{{ url_for('students_list') }}" class="{% if request.endpoint in ('students_list', 'student_detail') %}active{% endif %}">Students</a>
+      <a href="{{ url_for('register') }}" class="{% if request.endpoint == 'register' %}active{% endif %}">Register</a>
+      <a href="{{ url_for('enrollment') }}" class="{% if request.endpoint == 'enrollment' %}active{% endif %}">Enrollment</a>
+      <a href="{{ url_for('files') }}" class="{% if request.endpoint == 'files' %}active{% endif %}">Files</a>
+      <a href="{{ url_for('analytics') }}" class="{% if request.endpoint == 'analytics' %}active{% endif %}">Analytics</a>
+    </nav>
+    <p class="sidebar-foot">localhost · no login required</p>
+  </aside>
+
+  <main class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

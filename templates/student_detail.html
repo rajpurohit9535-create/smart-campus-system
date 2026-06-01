@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} — Smart Campus{% endblock %}
+{% block content %}
+<p class="breadcrumb"><a href="{{ url_for('students_list') }}">Students</a> / {{ student.student_id }}</p>
+<h1>{{ student.name }}</h1>
+
+<div class="detail-grid">
+  <div class="panel">
+    <h2>Profile</h2>
+    <dl class="detail-list">
+      <dt>Student ID</dt><dd>{{ student.student_id }}</dd>
+      <dt>Age</dt><dd>{{ student.age }}</dd>
+      <dt>Department</dt><dd>{{ student.department }}</dd>
+      <dt>Room type</dt><dd>{{ student.room_type }}</dd>
+      <dt>Subject marks</dt><dd>{{ student.subject_marks | join(', ') }}</dd>
+      <dt>GPA (10-pt)</dt><dd>{{ "%.2f"|format(student.gpa) }}</dd>
+      <dt>Letter grade</dt><dd><span class="badge">{{ student.letter_grade }}</span></dd>
+      <dt>Pass / Fail</dt><dd>{{ student.pass_fail }}</dd>
+      <dt>Standing</dt><dd>{{ student.academic_standing }}</dd>
+    </dl>
+  </div>
+
+  <div class="panel">
+    <h2>Enrollments ({{ credits }} credits)</h2>
+    {% if courses %}
+    <table>
+      <thead><tr><th>Code</th><th>Course</th><th>Credits</th></tr></thead>
+      <tbody>
+        {% for c in courses %}
+        <tr><td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ c.credits }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">Not enrolled in any courses.</p>
+    {% endif %}
+    <a class="btn btn-secondary" href="{{ url_for('enrollment', student_id=student.student_id) }}">Manage enrollment</a>
+  </div>
+</div>
+
+<div class="actions-row">
+  <a class="btn btn-primary" href="{{ url_for('fees', student_id=student.student_id) }}">Calculate fees</a>
+  <form method="post" action="{{ url_for('transcript', student_id=student.student_id) }}" style="display:inline">
+    <button type="submit" class="btn btn-secondary">Export transcript</button>
+  </form>
+</div>
+{% endblock %}

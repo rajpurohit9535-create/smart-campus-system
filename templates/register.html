@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Register — Smart Campus{% endblock %}
+{% block content %}
+<h1>Register new student</h1>
+<p class="lead">Marks must be 0–100 (comma-separated). Age must be 15–60.</p>
+
+<div class="panel panel-narrow">
+  <form method="post" class="form-stack">
+    <label>Student ID *
+      <input type="text" name="student_id" required placeholder="e.g. S013">
+    </label>
+    <label>Full name *
+      <input type="text" name="name" required>
+    </label>
+    <label>Age *
+      <input type="number" name="age" required min="15" max="60">
+    </label>
+    <label>Department *
+      <input type="text" name="department" required placeholder="e.g. Computer Science">
+    </label>
+    <label>Subject marks * (comma-separated)
+      <input type="text" name="subject_marks" required placeholder="85, 90, 78, 88">
+    </label>
+    <label>Room type
+      <select name="room_type">
+        <option value="single">Single</option>
+        <option value="double" selected>Double</option>
+        <option value="triple">Triple</option>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary">Register student</button>
+  </form>
+</div>
+{% endblock %}

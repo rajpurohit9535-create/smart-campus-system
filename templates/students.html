@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Students — Smart Campus{% endblock %}
+{% block content %}
+<h1>Students</h1>
+
+<div class="panel">
+  <h2>Search &amp; filter</h2>
+  <form method="get" class="form-grid">
+    <label>Name (partial)
+      <input type="text" name="name" value="{{ name_q }}" placeholder="e.g. Priya">
+    </label>
+    <label>Department
+      <input type="text" name="department" value="{{ department_q }}" placeholder="e.g. Computer Science">
+    </label>
+    <label>GPA min
+      <input type="number" step="0.1" name="gpa_min" value="{{ gpa_min }}" min="0" max="10">
+    </label>
+    <label>GPA max
+      <input type="number" step="0.1" name="gpa_max" value="{{ gpa_max }}" min="0" max="10">
+    </label>
+    <label>Sort by
+      <select name="sort">
+        <option value="name" {% if sort == 'name' %}selected{% endif %}>Name (A–Z)</option>
+        <option value="gpa" {% if sort == 'gpa' %}selected{% endif %}>GPA (high → low)</option>
+        <option value="department" {% if sort == 'department' %}selected{% endif %}>Department</option>
+      </select>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Apply</button>
+      <a href="{{ url_for('students_list') }}" class="btn btn-ghost">Clear</a>
+    </div>
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>GPA</th>
+        <th>Grade</th>
+        <th>Standing</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td><code>{{ s.student_id }}</code></td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.department }}</td>
+        <td>{{ "%.2f"|format(s.gpa) }}</td>
+        <td><span class="badge">{{ s.letter_grade }}</span></td>
+        <td>{{ s.academic_standing }}</td>
+        <td><a href="{{ url_for('student_detail', student_id=s.student_id) }}">View</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="empty">No students match your filters.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
